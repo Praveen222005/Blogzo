@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post["title"] }} | Blogzo{% endblock %}
+
+{% block content %}
+  <article class="article container-narrow">
+    <a class="back-link" href="{{ url_for('index') }}"><span aria-hidden="true">&larr;</span> Back to journal</a>
+    <header class="article-header">
+      <p class="eyebrow">Published {{ post["created_at"] | pretty_date }}</p>
+      <h1>{{ post["title"] }}</h1>
+      <p class="article-excerpt">{{ post["excerpt"] }}</p>
+    </header>
+    <div class="article-body">{{ post["content"] }}</div>
+    <footer class="article-actions">
+      <a class="button button-secondary" href="{{ url_for('edit_post', post_id=post['id']) }}">Edit post</a>
+      <form action="{{ url_for('delete_post', post_id=post['id']) }}" method="post" onsubmit="return confirm('Delete this post? This cannot be undone.');">
+        <button class="button button-danger" type="submit">Delete post</button>
+      </form>
+    </footer>
+  </article>
+{% endblock %}

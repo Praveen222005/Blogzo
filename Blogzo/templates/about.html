@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}About | Blogzo{% endblock %}
+
+{% block content %}
+  <section class="about container-narrow">
+    <p class="eyebrow">About the project</p>
+    <h1>A practical first Flask application.</h1>
+    <p>This journal is a complete but intentionally small web application. It uses Python and Flask for web requests, Jinja templates for HTML pages, and SQLite for storing posts.</p>
+    <p>Once the basics feel comfortable, you can grow it with user authentication, comments, categories, image uploads, or Markdown formatting.</p>
+    <a class="button" href="{{ url_for('index') }}">Explore the journal</a>
+  </section>
+{% endblock %}

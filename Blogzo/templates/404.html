@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | Blogzo{% endblock %}
+
+{% block content %}
+  <section class="empty-state error-page container-narrow">
+    <p class="eyebrow">404 error</p>
+    <h1>That page could not be found.</h1>
+    <p>The link may be old, or the post may have been removed.</p>
+    <a class="button" href="{{ url_for('index') }}">Return home</a>
+  </section>
+{% endblock %}

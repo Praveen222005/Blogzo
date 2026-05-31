@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">A simple Flask blog</p>
+        <h1>Ideas deserve a quiet place to grow.</h1>
+        <a class="button" href="{{ url_for('create_post') }}">Write your first post</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container posts-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recent writing</p>
+        <h2>{% if search_query %}Search results{% else %}From the journal{% endif %}</h2>
+      </div>
+      <form class="search" action="{{ url_for('index') }}" method="get">
+        <label class="sr-only" for="search-query">Search posts</label>
+        <input id="search-query" name="q" type="search" value="{{ search_query }}" placeholder="Search posts">
+        <button class="button button-small" type="submit">Search</button>
+      </form>
+    </div>
+
+    {% if posts %}
+      <div class="post-grid">
+        {% for post in posts %}
+          <article class="post-card">
+            <p class="post-meta">{{ post["created_at"] | pretty_date }}</p>
+            <h3><a href="{{ url_for('post_detail', post_id=post['id']) }}">{{ post["title"] }}</a></h3>
+            <p>{{ post["excerpt"] }}</p>
+            <a class="text-link" href="{{ url_for('post_detail', post_id=post['id']) }}">Read article <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        {% if search_query %}
+          <h3>No posts matched "{{ search_query }}".</h3>
+          <p>Try a different search, or browse everything in the journal.</p>
+          <a class="button button-secondary" href="{{ url_for('index') }}">Clear search</a>
+        {% else %}
+          <h3>Your journal is ready.</h3>
+          <p>Publish the first post and it will appear here.</p>
+          <a class="button" href="{{ url_for('create_post') }}">Create a post</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
